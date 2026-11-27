@@ -1,0 +1,10 @@
+{
+  "Parálisis cerebral": ["Fisioterapia", "Terapia ocupacional", "Hidroterapia", "Terapia de lenguaje"],
+  "Bebé con retraso en el desarrollo": ["Estimulación temprana", "Fisioterapia infantil", "Orientación a padres"],
+  "Retraso del lenguaje": ["Terapia de lenguaje", "Comunicación alternativa"],
+  "Discapacidad motriz": ["Fisioterapia", "Terapia ocupacional", "Equinoterapia"],
+  "Discapacidad intelectual": ["Terapia psicopedagógica", "Terapia ocupacional", "Terapia conductual"],
+  "Problemas de aprendizaje": ["Terapia psicopedagógica", "Estimulación cognitiva"],
+  "Joven o adulto que busca autonomía": ["Habilidades para la vida diaria", "Capacitación para el autoempleo", "Habilidades digitales"],
+  "Apoyo emocional y familiar": ["Psicoterapia individual", "Orientación familiar", "Grupo de apoyo"]
+}
