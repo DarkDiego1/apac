@@ -94,8 +94,9 @@
     $ok = 0;
     if(file_exists("phpmailer/src/PHPMailer.php")){
         include("correo.php");
-        $texto = texto_cita($_SESSION["name"], $fam, $fecha, $hora, $cod);
-        if(enviar($u["Email"], "Confirmación de cita APAC", $texto)){
+        $html = html_cita($_SESSION["name"], $fam, $fecha, $hora, $cod, $ter);
+        $texto = texto_cita($_SESSION["name"], $fam, $fecha, $hora, $cod, $ter);
+        if(enviar($u["Email"], "Confirmación de cita APAC", $html, $texto)){
             $ok = 1;
         }
     }
