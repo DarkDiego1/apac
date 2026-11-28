@@ -330,6 +330,9 @@ input[type="date"] {
 
 #mapa {
     height: 400px;
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
     border-radius: 12px;
     border: 1px solid var(--bd);
     box-shadow: 0 6px 18px rgba(31, 71, 71, 0.08);
