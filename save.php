@@ -1,7 +1,7 @@
 <?php
     session_start();
     date_default_timezone_set("America/Mexico_City");
-    include("conection.php");
+    require_once __DIR__ . "/conection.php";
     $con = conection();
 
     if(!isset($_SESSION["id"])){
@@ -92,8 +92,8 @@
     $u = $result->fetch_assoc();
 
     $ok = 0;
-    if(file_exists("phpmailer/src/PHPMailer.php")){
-        include("correo.php");
+    if(file_exists(__DIR__ . "/phpmailer/src/PHPMailer.php")){
+        require_once __DIR__ . "/correo.php";
         $html = html_cita($_SESSION["name"], $fam, $fecha, $hora, $cod, $ter);
         $texto = texto_cita($_SESSION["name"], $fam, $fecha, $hora, $cod, $ter);
         if(enviar($u["Email"], "Confirmación de cita APAC", $html, $texto)){

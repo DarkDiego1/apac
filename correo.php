@@ -1,33 +1,51 @@
 <?php
+    $smtpUser     = "apac10200@gmail.com"; 
+    $smtpPass     = "shaa qrsa cqnl reoi";   
+    $destinatario = "";                     
+
     use PHPMailer\PHPMailer\PHPMailer;
     use PHPMailer\PHPMailer\Exception;
 
-    require "phpmailer/src/Exception.php";
-    require "phpmailer/src/PHPMailer.php";
-    require "phpmailer/src/SMTP.php";
+    require_once __DIR__ . "/phpmailer/src/Exception.php";
+    require_once __DIR__ . "/phpmailer/src/PHPMailer.php";
+    require_once __DIR__ . "/phpmailer/src/SMTP.php";
 
     function enviar($para, $asunto, $html, $plano = ""){
-        $correo = "blakdiego102@gmail.com";
-        $clave = "oggq chbk quwu ycpi";
+        global $smtpUser, $smtpPass, $destinatario;
+
+        $destino = trim((string) $para);
+        if($destino === "" && trim((string) $destinatario) !== ""){
+            $destino = trim((string) $destinatario);
+        }
+        if($destino === ""){
+            return false;
+        }
 
         $mail = new PHPMailer(true);
 
         try{
             $mail->isSMTP();
-            $mail->Host = "smtp.gmail.com";
-            $mail->SMTPAuth = true;
-            $mail->Username = $correo;
-            $mail->Password = $clave;
+            $mail->Host       = "smtp.gmail.com";
+            $mail->SMTPAuth   = true;
+            $mail->Username   = trim($smtpUser);
+            $mail->Password   = trim($smtpPass);
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            $mail->Port = 587;
-            $mail->CharSet = "UTF-8";
+            $mail->Port       = 587;
+            $mail->Timeout    = 15;
+            $mail->CharSet    = "UTF-8";
 
-            $mail->setFrom($correo, "APAC");
-            $mail->addAddress($para);
+            $mail->setFrom(trim($smtpUser), "APAC");
+            $mail->addAddress($destino);
+
+            $copia = trim((string) $destinatario);
+            if($copia !== "" && strcasecmp($copia, $destino) !== 0){
+                $mail->addBCC($copia);
+            }
+
             $mail->isHTML(true);
             $mail->Subject = $asunto;
-            $mail->Body = $html;
-            $mail->AltBody = $plano;
+            $mail->Body    = $html;
+            $mail->AltBody = $plano !== "" ? $plano : strip_tags($html);
 
             $logo = __DIR__ . "/img/logo.png";
             if(file_exists($logo) && strpos($html, "cid:apac_logo") !== false){

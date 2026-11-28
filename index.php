@@ -42,6 +42,21 @@
         </div>
     </nav>
 
+    <?php if(isset($_GET["registro"]) || isset($_GET["cita"]) || isset($_GET["ok"])): ?>
+        <div style="background-color: #e6f5ee; color: #1f4747; padding: 16px 20px; border-radius: 10px; margin: 16px auto 0 auto; max-width: 680px; text-align: center; border: 1px solid #26a97b; font-size: 14px; line-height: 1.6;">
+            <strong>¡Listo!</strong> Te enviamos un correo de confirmación.
+            <?php if(!empty($_GET["cod"])): ?>
+                <div style="margin: 8px 0; font-size: 15px;">
+                    Tu código de verificación es: 
+                    <strong style="background-color: #ffffff; color: #1f4747; padding: 4px 12px; border-radius: 6px; border: 1px dashed #26a97b; letter-spacing: 2px; font-family: monospace;">
+                        <?= htmlspecialchars($_GET["cod"]) ?>
+                    </strong>
+                </div>
+            <?php endif; ?>
+            <span style="color: #4b6e6e;">Si no lo ves en tu bandeja principal, <strong>asegúrate de checar tu carpeta de Spam</strong>.</span>
+        </div>
+    <?php endif; ?>
+
     <header id="inicio" class="hero">
         <div class="hero-text">
             <img class="logo" src="img/logo.png" alt="APAC Asociación Pro Personas con Parálisis Cerebral">
@@ -257,6 +272,9 @@
                             </select>
                         </div>
                     </div>
+                    <p style="font-size: 13px; color: #5e8080; margin-top: 6px;">
+                        Te enviaremos tu código de confirmación por correo electrónico (<strong>asegúrate de checar tu carpeta de Spam</strong> si no aparece en recibidos).
+                    </p>
                 </div>
 
                 <button type="submit" class="btn btn-full">Guardar registro</button>
@@ -285,7 +303,7 @@
                 </details>
                 <details>
                     <summary>¿Qué debo presentar al llegar a mi cita en APAC?</summary>
-                    <p>Al agendar recibirás un código de verificación con formato APAC-XXXXXX tanto en pantalla como en tu correo electrónico. Solo preséntalo en recepción al llegar, de preferencia 10 minutos antes de tu hora.</p>
+                    <p>Al agendar recibirás un código de verificación con formato APAC-XXXXXX tanto en pantalla como en tu correo electrónico (recuerda revisar tu carpeta de Spam si no lo ves en tu bandeja principal). Solo preséntalo en recepción al llegar, de preferencia 10 minutos antes de tu hora.</p>
                 </details>
                 <details>
                     <summary>¿Dónde puedo consultar mis citas ya agendadas?</summary>

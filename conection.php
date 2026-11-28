@@ -1,18 +1,21 @@
 <?php
+    $dbHost = "localhost";
+    $dbUser = "root";
+    $dbPass = "Darklink1!";
+    $dbName = "apac";
+
     function conection(){
-        $host = "localhost";
-        $user = "root";
-        $pass = "Darklink1!";
+        global $dbHost, $dbUser, $dbPass, $dbName;
 
-        $bd = "apac";
-
-        $connect = new mysqli($host, $user, $pass, $bd);
+        mysqli_report(MYSQLI_REPORT_OFF);
+        $connect = new mysqli($dbHost, $dbUser, $dbPass, $dbName);
 
         if($connect->connect_error){
-            die("Error de conexion" . $connect->connect_error);
+            http_response_code(500);
+            die("Error de conexión con la base de datos.");
         }
 
-        $connect->set_charset("utf8");
+        $connect->set_charset("utf8mb4");
         return $connect;
     }
 ?>

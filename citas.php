@@ -1,6 +1,6 @@
 <?php
     session_start();
-    include("conection.php");
+    require_once __DIR__ . "/conection.php";
     $con = conection();
 
     if(!isset($_SESSION["id"])){
@@ -70,7 +70,7 @@
                 <b>Cita agendada.</b> Tu código de verificación es
                 <b><?= htmlspecialchars($_GET["nueva"]) ?></b>.
                 <?php if(($_GET["mail"] ?? '0') == "1"): ?>
-                    Te enviamos la confirmación por correo.
+                    Te enviamos la confirmación por correo (<b>asegúrate de checar tu carpeta de Spam</b> si no aparece en recibidos).
                 <?php else: ?>
                     No se pudo enviar el correo, guarda este código.
                 <?php endif; ?>

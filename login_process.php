@@ -1,6 +1,6 @@
 <?php
     session_start();
-    include("conection.php");
+    require_once __DIR__ . "/conection.php";
     $con = conection();
 
     $email = trim($_POST["email"] ?? '');

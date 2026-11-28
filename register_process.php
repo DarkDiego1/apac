@@ -1,6 +1,7 @@
 <?php
     session_start();
-    include("conection.php");
+    require_once __DIR__ . "/conection.php";
+    require_once __DIR__ . "/bienvenida.php";
     $con = conection();
 
     $name = trim($_POST["nom"] ?? '');
@@ -40,7 +41,11 @@
         $_SESSION["id"] = $con->insert_id;
         $_SESSION["name"] = $name;
         $_SESSION["tel"] = $tel;
+
+        enviarCorreoBienvenida($email, $name);
+
         header("Location: index.php");
+        exit();
     }else{
         echo "error al registrar" . $stmt->error;
     }
